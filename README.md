@@ -1,127 +1,142 @@
-# GDGoC Menu Catalog API ✨
+# AI-Powered Menu API
 
-A powerful and simple **Menu Catalog REST API** built using **Node.js, Express, SQLite**, and **Gemini AI integration** for automated menu description generation.
+A REST API for managing menu items and generating menu descriptions using Google Gemini. Built with Node.js, Express, and SQLite.
 
-Project created for **Google Developer Groups on Campus (GDGoC) — Role: Hacker (Backend)**.
+## Features
 
-## 🚀 Features
+- **Menu Management:** Create, retrieve, update, and delete menu items.
+- **Filtering & Search:** Filter menus by category, calories, and keywords.
+- **Sorting:** Sort menu items by supported fields, including name, price, and calories.
+- **Pagination:** Retrieve menu data in paginated results.
+- **AI Description Generation:** Generate menu descriptions using Google Gemini.
+- **Database:** SQLite database with initialization and seeding support.
+- **API Testing:** Postman collection with example requests.
 
-✔ CRUD: Create, Read, Update, Delete menu items
-✔ Filtering & Searching by category, calories, keyword
-✔ Sorting (name, price, calories, etc.)
-✔ Pagination support
-✔ SQLite database + auto seed
-✔ **AI-powered description** using Gemini API 🧠
-✔ Postman collection included
+## Tech Stack
 
----
+- Node.js
+- Express.js
+- SQLite with Better-SQLite3
+- Google Gemini API
+- Postman
 
-## 📂 Project Structure
+## Project Structure
 
-```bash
-gdgoc-menu-api/
-│ .env.example           # Example environment variables (no secret key)
-│ package.json           # Dependencies & scripts
-│ package-lock.json
-│ README.md              # You are here
-│ database.sqlite (ignored by default) ❌ → generated via command
-│ sql/
-│   └── init.sql         # DB structure if needed
-│ src/
-│   ├── server.js        # Run Express server
-│   ├── db.js            # SQLite handler & seed
+```text
+ai-menu-api/
+├── sql/
+│   └── init.sql
+├── src/
 │   ├── controllers/
 │   │   └── menuController.js
 │   ├── models/
 │   │   └── menuModel.js
-│   └── routes/
-│       └── menuRoutes.js
-└── gdgoc-menu-api.postman_collection.json
+│   ├── routes/
+│   │   └── menuRoutes.js
+│   ├── db.js
+│   ├── server.js
+│   └── swagger.js
+├── .env.example
+├── package.json
+├── package-lock.json
+├── README.md
+└── ai-menu-api.postman_collection.json
 ```
 
-📌 **Note:** `.env` file is NOT included for security reasons.
-You must create your own from `.env.example`.
+## Getting Started
 
----
+### Prerequisites
 
-## 🔑 Environment Variables
+- Node.js
+- npm
+- Google Gemini API key
 
-Edit `.env.example` → rename to `.env`
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/farelldev/ai-menu-api.git
+cd ai-menu-api
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Configure environment variables in a `.env` file:
 
 ```env
 PORT=3000
-GEMINI_API_KEY=YOUR_API_KEY_HERE
+GEMINI_API_KEY=your_api_key
 BASE_URL=http://localhost:3000
 ```
 
-### How to get Gemini API Key?
-
-👉 [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)
-
----
-
-## 🛠️ Installation & Setup
+4. Initialize the database:
 
 ```bash
-# 1️⃣ Install dependencies
-npm install
-
-# 2️⃣ Initialize database
 npm run init-db
+```
 
-# 3️⃣ Run server
+5. Start the server:
+
+```bash
 npm start
 ```
 
-Server running at:
-➡ [http://localhost:3000](http://localhost:3000)
+The API will be available at `http://localhost:3000`.
 
----
+## API Endpoints
 
-## 📌 API Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/menu` | Retrieve menu items |
+| GET | `/menu/:id` | Retrieve a menu item by ID |
+| POST | `/menu` | Create a menu item |
+| PUT | `/menu/:id` | Update a menu item |
+| DELETE | `/menu/:id` | Delete a menu item |
+| POST | `/menu/ai/generate-description` | Generate a menu description using Gemini |
 
-| Method | Endpoint                        | Description                             |
-| ------ | ------------------------------- | --------------------------------------- |
-| GET    | `/menu`                         | Get all menu (filter, sort, pagination) |
-| GET    | `/menu/:id`                     | Get a single menu item                  |
-| POST   | `/menu`                         | Add new menu item                       |
-| PUT    | `/menu/:id`                     | Update menu item                        |
-| DELETE | `/menu/:id`                     | Delete menu item                        |
-| POST   | `/menu/ai/generate-description` | Generate description (Gemini AI)        |
+## Query Parameters
 
----
-
-## 🔍 Query Params
+The `GET /menu` endpoint supports filtering, searching, sorting, and pagination.
 
 Example:
 
-```
+```http
 GET /menu?category=drinks&sort=price&order=asc&page=1&limit=5
 ```
 
-| Param      | Example        | Description        |
-| ---------- | -------------- | ------------------ |
-| `category` | `foods`        | Filters category   |
-| `sort`     | `price`        | Sorting field      |
-| `order`    | `asc` / `desc` | Sorting direction  |
-| `page`     | `1`            | Pagination page    |
-| `limit`    | `5`            | Max items per page |
-| `search`   | `es`           | Search by name     |
+| Parameter | Example | Description |
+|---|---|---|
+| `category` | `foods` | Filter by category |
+| `sort` | `price` | Field used for sorting |
+| `order` | `asc` / `desc` | Sorting direction |
+| `page` | `1` | Current page |
+| `limit` | `5` | Number of items per page |
+| `search` | `es` | Search menu items by keyword |
 
----
+## Gemini AI Integration
 
-## 🤖 AI Integration — Gemini
+The API includes an endpoint for generating menu descriptions based on a food or drink name.
 
-### Request Body Example
+**Endpoint**
+
+```http
+POST /menu/ai/generate-description
+```
+
+**Request Body**
 
 ```json
-POST /menu/ai/generate-description
 {
   "name": "Es Jeruk"
 }
 ```
 
-### Response Example
+**Response**
 
 ```json
 {
@@ -129,40 +144,20 @@ POST /menu/ai/generate-description
 }
 ```
 
-> AI generates a professional menu description automatically ✨
+The endpoint uses Google Gemini to generate a description from the provided menu name.
 
----
+## Postman Collection
 
-## 🧪 Postman Collection
+A Postman collection is included in the repository for testing the available endpoints.
 
-Import file: 📁 `gdgoc-menu-api.postman_collection.json`
+Import `ai-menu-api.postman_collection.json` into Postman to access the example requests and request configurations.
 
-Fully provided with example requests and body formats.
-
----
-
-## 🧑‍💻 Tech Stack
-
-* Node.js + Express
-* SQLite + Better-SQLite3 ORM
-* Google Gemini AI API
-* Postman
-
----
-
-## 👤 Author
+## Author
 
 **Farelldeo Lionel Chalvary**
-Backend Hacker — GDGoC 2025
 
-📧 Contact: *farelldeolionelchalvary@gmail.com*
+Software Engineering Student | Backend Developer
 
----
+## License
 
-## 📜 License
-
-This project is licensed under **MIT License**.
-
----
-
-Thank you for visiting 🎉🔥 `Now you can test the API using Postman or browser!`
+This project is licensed under the MIT License.

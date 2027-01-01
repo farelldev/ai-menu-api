@@ -28,8 +28,8 @@
     const row = db.prepare('SELECT COUNT(1) as c FROM menu').get();
     if (row.c === 0) {
       const insert = db.prepare(`INSERT INTO menu (name, category, calories, price, ingredients, description) VALUES (?,?,?,?,?,?)`);
-      insert.run('Es Kopi Susu', 'drinks', 180, 25000, JSON.stringify(['coffee','milk','ice','sugar']), 'Classic iced coffee with milk');
-      insert.run('Nasi Goreng', 'foods', 450, 30000, JSON.stringify(['rice','egg','chili']), 'Fried rice');
+      insert.run('Iced Caffe Latte', 'drinks', 180, 25000, JSON.stringify(['coffee','milk','ice','sugar']), 'Classic iced coffee with milk');
+      insert.run('Fried Rice', 'foods', 450, 30000, JSON.stringify(['rice','vegetables','meat','soy sauce']), 'Wok-tossed white rice combined with savory vegetables, tender meat, and aromatic soy sauce.');
     }
   
     db.close();

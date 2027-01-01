@@ -7,6 +7,9 @@ console.log("🔑 Loaded API Key?", process.env.GEMINI_API_KEY ? "YES" : "NO");
 const menuRoutes = require('./routes/menuRoutes');
 
 const app = express();
+const swaggerUi = require("swagger-ui-express");
+
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(require("./swagger")));
 app.use(cors());
 app.use(bodyParser.json());
 

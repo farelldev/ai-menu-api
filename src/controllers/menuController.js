@@ -91,7 +91,7 @@ exports.generateDescription = async (req, res) => {
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, 
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -103,7 +103,9 @@ exports.generateDescription = async (req, res) => {
                   text: `Return ONLY ONE sentence (max 20 words) describing a menu item called "${name}". 
                   Do NOT provide multiple options. 
                   Do NOT use formatting. 
-                  Do NOT start with quotation marks.`
+                  Do NOT start with quotation marks.
+                  Do NOT talk 'Indonesian food/drinks' or whatever if the menu is writen in Indonesian. 
+                  Do NOT mention 'Indonesian'! Just describe the menu.`
                 }
               ]
             }
@@ -115,6 +117,13 @@ exports.generateDescription = async (req, res) => {
     const data = await response.json();
 
     console.log("AI RAW RESPONSE:", JSON.stringify(data, null, 2));
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        message: "AI error",
+        detail: data.error?.message
+      });
+    }
 
     const output =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
